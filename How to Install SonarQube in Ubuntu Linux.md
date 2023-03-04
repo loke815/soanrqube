@@ -1,4 +1,4 @@
-### How to Install Sonarqube in Ubuntu Linux
+# How to Install Sonarqube in Ubuntu Linux
 ## Prerequsites 
 Virtual Machine running Ubuntu 22.04 or newer
 ## Install Postgresql 15
