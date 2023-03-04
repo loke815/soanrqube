@@ -31,3 +31,21 @@ grant all privileges on DATABASE sonarqube to sonar;
 
 exit
 ```
+## Install Java 17
+```
+sudo bash
+
+apt install -y wget apt-transport-https
+mkdir -p /etc/apt/keyrings
+
+wget -O - https://packages.adoptium.net/artifactory/api/gpg/key/public | tee /etc/apt/keyrings/adoptium.asc
+
+echo "deb [signed-by=/etc/apt/keyrings/adoptium.asc] https://packages.adoptium.net/artifactory/deb $(awk -F= '/^VERSION_CODENAME/{print$2}' /etc/os-release) main" | tee /etc/apt/sources.list.d/adoptium.list
+
+apt update
+apt install temurin-17-jdk
+update-alternatives --config java
+/usr/bin/java --version
+
+exit 
+```
