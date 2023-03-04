@@ -49,3 +49,23 @@ update-alternatives --config java
 
 exit 
 ```
+## Increase Limits
+```
+sudo vim /etc/security/limits.conf
+```
+Paste the below values at the bottom of the file
+```
+sonarqube   -   nofile   65536
+sonarqube   -   nproc    4096
+```
+```
+sudo vim /etc/sysctl.conf
+```
+Paste the below values at the bottom of the file
+```
+vm.max_map_count = 262144
+```
+Reboot to set the new limits
+```
+sudo reboot
+```
